@@ -1,0 +1,58 @@
+# Q1
+import nltk
+from nltk.corpus import stopwords
+
+file = open("sample.txt","r")
+text = file.read()
+file.close()
+
+tokens = nltk.word_tokenize(text)
+
+stop_words = set(stopwords.words('english'))
+filtered_tokens = []
+
+for w in tokens:
+    if w.lower() not in stop_words:
+        filtered_tokens.append(w)
+        
+filtered_text = " ".join(filtered_tokens)
+
+print(filtered_text)
+
+
+# Q2
+def bfs(graph, start, target):
+    visited = set()
+    queue = [start]
+    visited.add(start)
+
+    while queue:
+        node = queue.pop(0)
+        print(node, end=" ")
+
+        if node == target:
+            print(f"\nTarget node '{target}' found.")
+            return
+
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    print(f"\nTarget node '{target}' not found.")
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D','E'],
+    'C': ['F'],
+    'D': ['A','C'],
+    'E': [],
+    'F': ['E'],
+}
+
+start = 'A'
+target = 'E'
+
+print("Breadth-First Search Traversal:")
+bfs(graph, start, target)
+
